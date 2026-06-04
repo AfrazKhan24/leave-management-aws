@@ -1,0 +1,39 @@
+{
+  "tables": [
+    {
+      "table_name": "Leave_Request",
+      "partition_key": "Employee_id (String)",
+      "sort_key": "Request_id (String)",
+      "attributes": [
+        "leave_type (String)",
+        "start_date (String)",
+        "end_date (String)",
+        "duration (Number)",
+        "reason (String)",
+        "status (String) - PENDING | APPROVED | REJECTED | AUTO_REJECTED | PENDING_HR",
+        "reject_reason (String)",
+        "created_at (String)",
+        "updated_at (String)"
+      ]
+    },
+    {
+      "table_name": "leave_balance",
+      "partition_key": "employee_id (String)",
+      "sort_key": "leave_type (String)",
+      "attributes": [
+        "balance (Number)",
+        "year (String)",
+        "last_refreshed (String)"
+      ]
+    },
+    {
+      "table_name": "Leave_Config",
+      "partition_key": "leave_type (String)",
+      "attributes": [
+        "annual_quota (Number)",
+        "carry_forward (Boolean)",
+        "max_carry_forward_days (Number)"
+      ]
+    }
+  ]
+}
