@@ -48,3 +48,18 @@ See `docs/dynamodb-schema.json`
 ## Step Functions Definition
 
 See `docs/step-functions-definition.json`
+
+## Configuration Management
+
+HR can change leave rules without any code changes by updating
+the Leave_Config table in DynamoDB:
+
+| Field | Description | Example |
+|---|---|---|
+| leave_type | Type of leave | sick, casual, earned, unpaid |
+| annual_quota | Days per year | 12 |
+| carry_forward | Allow carry forward | true/false |
+| max_carry_forward_days | Max days to carry | 5 |
+
+Changes take effect on the next weekly refresh (every Monday 9am).
+No code deployment required.
